@@ -1,0 +1,471 @@
+/* ============================================================
+   FONT IMPORTS
+   Syne (display) · DM Sans (body) · JetBrains Mono (code)
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS
+   All values live here. Components reference variables only.
+   Never hardcode hex values inside components.
+   ============================================================ */
+@layer base {
+  :root {
+    /* --- Backgrounds --- */
+    --color-bg: #f8f9fa;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #f1f3f5;
+    --color-surface-subtle: #e9ecef;
+
+    /* --- Accent (Emerald) --- */
+    --color-accent: #059669;
+    --color-accent-hover: #047857;
+    --color-accent-muted: #d1fae5;
+    --color-accent-text: #059669; /* accent on text elements */
+
+    /* --- Text --- */
+    --color-text-primary: #111827;
+    --color-text-secondary: #4b5563;
+    --color-text-tertiary: #9ca3af;
+    --color-text-disabled: #d1d5db;
+
+    /* --- Borders --- */
+    --color-border: #e5e7eb;
+    --color-border-hover: rgba(5, 150, 105, 0.3); /* emerald tint on hover */
+
+    /* --- Semantic --- */
+    --color-error: #dc2626;
+    --color-warning: #d97706;
+    --color-info: #3b82f6;
+
+    /* --- Glassmorphism (navbar, featured card, contact) --- */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-blur: blur(12px) saturate(150%);
+
+    /* --- Shadows --- */
+    --shadow-surface: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+    --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.12);
+
+    /* --- Radius --- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+
+    /* --- Motion --- */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* --- Fonts --- */
+    --font-display: "Syne", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* ---- Shadcn/ui compatibility (HSL format required by shadcn) ---- */
+    --background: 210 17% 98%;
+    --foreground: 222 40% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 40% 11%;
+    --primary: 161 94% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 14% 95%;
+    --secondary-foreground: 222 40% 11%;
+    --muted: 210 14% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 161 94% 30%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 161 94% 30%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --color-bg: #13161b;
+    --color-surface: #1a1e24;
+    --color-surface-elevated: #22272f;
+    --color-surface-subtle: #2c333d;
+    /* --- Accent (Emerald — lighter for dark bg contrast) --- */
+    --color-accent: #34d399;
+    --color-accent-hover: #10b981;
+    --color-accent-muted: #064e3b;
+    --color-accent-text: #34d399;
+
+    /* --- Text --- */
+    --color-text-primary: #e2e8f0;
+    --color-text-secondary: #a8b3c2;
+    --color-text-tertiary: #7b8798;
+    --color-text-disabled: #374151;
+
+    /* --- Borders --- */
+    --color-border: #1f2937;
+    --color-border-hover: rgba(52, 211, 153, 0.25);
+
+    /* --- Glassmorphism --- */
+--glass-bg:               rgba(26, 30, 36, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.06);
+
+    /* --- Shadows (dark mode: glow instead of dark shadow) --- */
+    --shadow-surface: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-accent-glow: 0 0 20px rgba(52, 211, 153, 0.15);
+
+    /* --- Shadcn/ui dark overrides --- */
+    --background: 240 13% 6%;
+    --foreground: 214 32% 96%;
+    --card: 240 10% 8%;
+    --card-foreground: 214 32% 96%;
+    --popover: 240 10% 8%;
+    --popover-foreground: 214 32% 96%;
+    --primary: 158 64% 52%;
+    --primary-foreground: 240 13% 6%;
+    --secondary: 240 8% 13%;
+    --secondary-foreground: 214 32% 96%;
+    --muted: 240 8% 13%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 158 64% 52%;
+    --accent-foreground: 240 13% 6%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 214 32% 96%;
+    --border: 240 8% 16%;
+    --input: 240 8% 16%;
+    --ring: 158 64% 52%;
+  }
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Smooth theme transitions — only on color properties, not layout */
+  *,
+  *::before,
+  *::after {
+    transition: background-color var(--transition-base),
+      border-color var(--transition-base), color var(--transition-base);
+  }
+
+  /* But never transition transforms/opacity globally — breaks animations */
+  *:not([class*="motion"]):not([class*="animate"]) {
+    transition-property: background-color, border-color, color, box-shadow;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography hierarchy */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Border default via shadcn */
+  * {
+    @apply border-border;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-tertiary);
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================================
+   COMPONENT CLASSES
+   Reusable patterns used across multiple sections
+   ============================================================ */
+@layer components {
+  /* --- Glass effect (navbar, featured card, contact card) --- */
+  .glass {
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* --- Bento card base --- */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-surface);
+    transition: box-shadow var(--transition-slow),
+      border-color var(--transition-slow), transform var(--transition-slow);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+  }
+
+  .dark .card:hover {
+    box-shadow: var(--shadow-accent-glow), var(--shadow-hover);
+  }
+
+  /* --- Section label (mono, emerald, above heading) --- */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-accent-text);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* --- Skill tag --- */
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-muted);
+    color: var(--color-accent-text);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* --- Primary button --- */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition-fast),
+      transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* --- Ghost button --- */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: transparent;
+    color: var(--color-accent-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-accent-muted);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.98);
+  }
+
+  /* --- Focus visible (accessibility) --- */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ============================================================
+   KEYFRAMES
+   Only keyframes that are actively used
+   ============================================================ */
+
+/* Skills marquee (used in skills section) */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Shadcn border-beam component */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Hero name reveal — stagger handled by Framer Motion,
+   this is the underlying fade+blur per character */
+@keyframes charReveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveal — used on sections without Framer Motion */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+@layer utilities {
+  /* Bento grid layout */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+  }
+
+  /* Hide scrollbar (skills marquee) */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Max content width */
+  .content-container {
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .content-container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Ambient hero gradient (bg layer only) */
+  .hero-ambient {
+    background: radial-gradient(
+        ellipse at 20% 50%,
+        rgba(5, 150, 105, 0.06) 0%,
+        transparent 60%
+      ),
+      var(--color-bg);
+  }
+
+  .dark .hero-ambient {
+    background: radial-gradient(
+        ellipse at 20% 50%,
+        rgba(52, 211, 153, 0.05) 0%,
+        transparent 60%
+      ),
+      var(--color-bg);
+  }
+}
