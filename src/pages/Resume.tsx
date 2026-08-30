@@ -73,8 +73,8 @@ const Resume = () => {
             <a href="https://linkedin.com/in/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-black">
               <Linkedin size={12} /> linkedin.com/in/janhavi-ghanghav
             </a>
-            <a href="https://github.com/quynx-dot" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-black">
-              <Github size={12} /> github.com/quynx-dot
+            <a href="https://github.com/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-black">
+              <Github size={12} /> github.com/janhavi-ghanghav
             </a>
             <span>Pune, India</span>
           </div>

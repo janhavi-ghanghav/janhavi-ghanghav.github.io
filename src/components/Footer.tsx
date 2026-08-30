@@ -18,7 +18,7 @@ const LeetCodeIcon = () => (
 const SOCIALS = [
   {
     label: 'GitHub',
-    href:  'https://github.com/quynx-dot',
+    href:  'https://github.com/janhavi-ghanghav',
     icon:  <Github size={16} strokeWidth={1.5} />,
   },
   {

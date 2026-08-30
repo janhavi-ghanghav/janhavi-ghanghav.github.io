@@ -29,7 +29,7 @@ const GFGIcon = () => (
 const SOCIALS = [
   {
     label: 'GitHub',
-    href: 'https://github.com/quynx-dot',
+    href: 'https://github.com/janhavi-ghanghav',
     icon: <Github size={15} strokeWidth={1.5} />,
   },
   {

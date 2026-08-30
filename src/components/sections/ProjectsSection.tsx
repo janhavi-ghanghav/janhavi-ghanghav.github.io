@@ -30,7 +30,7 @@ const PROJECTS: Project[] = [
     image:    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80',
     duration: 'Feb 2026 – May 2026',
     tags:     ['Next.js', 'Fastify', 'FastAPI', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'pgvector', 'Docker', 'OpenTelemetry'],
-    github:   'https://github.com/quynx-dot/IdeaVault',
+    github:   'https://github.com/janhavi-ghanghav/IdeaVault',
     learnings: [
       'Async job queue design with BullMQ — retry with exponential backoff, Dead Letter Queue, idempotent consumers',
       'Cache-aside pattern with Redis — invalidation strategy and what not to cache',
@@ -49,7 +49,7 @@ const PROJECTS: Project[] = [
     image:        'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&q=80',
     duration:     'Jan 2025 – Apr 2025',
     tags:         ['React.js', 'Node.js', 'TypeScript', 'MongoDB', 'RabbitMQ', 'Socket.IO', 'Express', 'Docker'],
-    github:       'https://github.com/quynx-dot/OrderSync',
+    github:       'https://github.com/janhavi-ghanghav/OrderSync',
     demo:         'https://ordersync-green.vercel.app/',
     learnings: [
       'Microservices architecture with six independent Node.js services',
@@ -66,7 +66,7 @@ const PROJECTS: Project[] = [
     image:        'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80',
     duration:     'Oct 2024 – Dec 2024',
     tags:         ['Node.js', 'Express', 'MongoDB', 'EJS', 'AWS S3', 'Passport.js'],
-    github:       'https://github.com/quynx-dot/Tripio',
+    github:       'https://github.com/janhavi-ghanghav/Tripio',
     demo:         'https://tripio-1.onrender.com',
     learnings: [
       'Pass-through streaming directly to AWS S3 without buffering large media in server RAM',
@@ -81,7 +81,7 @@ const PROJECTS: Project[] = [
     image:        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80',
     duration:     'Jan 2026',
     tags:         ['Node.js', 'Express.js', 'MongoDB', 'EJS', 'Bootstrap 5', 'bcryptjs'],
-    github:       'https://github.com/quynx-dot/EmployeeLeaveManagement',
+    github:       'https://github.com/janhavi-ghanghav/EmployeeLeaveManagement',
     learnings: [
       'Role-based access control (RBAC) middleware guarding sensitive administrative actions',
       'Encrypted session tokens using bcryptjs and express-session',
@@ -452,7 +452,7 @@ const ProjectsSection = () => {
         className="flex justify-center mt-10"
       >
         <a
-          href="https://github.com/quynx-dot"
+          href="https://github.com/janhavi-ghanghav"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-ghost"
