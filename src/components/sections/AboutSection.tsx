@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import {
-  MapPin, BookOpen, ExternalLink,
-  Code2, Database, Server, Wrench, Brain, Globe,
+  
+  Code2, Database, Server, Wrench, Globe,
 } from 'lucide-react';
 
 // ─── Animation helpers ────────────────────────────────────────
@@ -16,33 +16,11 @@ const cardAnim = (delay = 0) => ({
 
 // ─── Data ─────────────────────────────────────────────────────
 
-const STATS = [
-  { value: '9.3', label: 'CGPA', sub: 'B.E. Information Technology' },
-  { value: '4+', label: 'Projects', sub: 'Backend and full-stack' },
-  { value: '300+', label: 'Students', sub: 'At GDGC events I led' },
-  { value: '~80ms', label: 'Response time', sub: 'IdeaVault, down from ~2.2 s' },
 
-];
 
-const CURRENTLY = [
-  {
-    icon: <BookOpen size={14} strokeWidth={1.5} />,
-    label: 'learning',
-    value: 'system design & dsa',
-  },
-  {
-    icon: <MapPin size={14} strokeWidth={1.5} />,
-    label: 'Based in',
-    value: 'Pune, India',
-  },
-];
 
-const PERSONALITY = [
-  { emoji: '💻', text: 'Backend & Distributed Architectures', href: null },
- { emoji: '🌱', text: 'Gardening · Hiking', href: null },
-  { emoji: '🎯', text: 'Scalable Systems', href: null },
-    { emoji: '📚', text: 'Continuous Learner', href: null },
-];
+
+
 
 const SKILLS = [
   {
@@ -70,18 +48,13 @@ const SKILLS = [
     category: 'DevOps & Cloud',
     items: ['Docker', 'AWS (S3, EC2)', 'Linux / Bash', 'Git / GitHub'],
   },
-  {
-    icon: <Brain size={12} strokeWidth={1.5} />,
-    category: 'Core Computer Science',
-    items: ['Data Structures & Algorithms','DBMS','Operating Systems','Computer Networks','OOP'],
-  },
 ];
 
 // ─── Sub-components ───── ──────────────────────────────────────
 
 /** Card 1 — Bio (col-span-8) */
 const BioCard = () => (
-  <motion.div {...cardAnim(0)} className="card p-7 col-span-12 lg:col-span-8 flex flex-col gap-5">
+  <motion.div {...cardAnim(0)} className="card p-7 col-span-12 flex flex-col gap-5">
 
     {/* Header row */}
     <div className="flex items-start gap-4">
@@ -122,113 +95,12 @@ const BioCard = () => (
         Currently deepening system design knowledge while applying to SDE-1 roles.
       </p>
     </div>
-
-    {/* Interest tags */}
-    <div className="flex flex-wrap gap-2 pt-1">
-      {[
-        'Distributed Systems',
-        'Backend Engineering',
-        'Asynchronous Processing',
-        'Vector Search',
-        'Database Optimization',
-      ].map(tag => (
-        <span key={tag} className="skill-tag">{tag}</span>
-      ))}
-    </div>
-  </motion.div>
-);
-
-/** Card 2 — Stats (col-span-4) */
-const StatsCard = () => (
-  <motion.div {...cardAnim(0.1)} className="card p-7 col-span-12 lg:col-span-4
-  bg-[#065F46] border border-[#065F46]
-    dark:bg-surface dark:border-border"
-  >
-    <p className="section-label mb-5 text-emerald-200 dark:text-accent">By the numbers</p>
-    <div className="grid grid-cols-2 gap-4 h-full">
-      {STATS.map(stat => (
-        <div
-          key={stat.label}
-          className="flex flex-col justify-center p-3 rounded-lg
-           bg-[rgba(23,106,83,1)] border border-white/10
-           hover:bg-[#26745E]
-            dark:bg-surface-elevated dark:border-border
-            dark:hover:border-accent/30
-            transition-colors duration-200
-          "
-        >
-          <p className="font-display font-bold text-2xl text-white dark:text-text-primary leading-none">
-            {stat.value}
-          </p>
-          <p className="font-body text-emerald-100 dark:text-text-primary font-medium mt-1.5">
-            {stat.label}
-          </p>
-          <p className="font-mono text-[10px] text-emerald-300 dark:text-text-tertiary mt-0.5">
-            {stat.sub}
-          </p>
-        </div>
-      ))}
-    </div>
-  </motion.div>
-);
-
-/** Card 3 — Currently (col-span-4) */
-const CurrentlyCard = () => (
-  <motion.div {...cardAnim(0.2)} className="card p-7 col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-5">
-
-    <div>
-      <p className="section-label mb-4">Currently</p>
-      <div className="space-y-3">
-        {CURRENTLY.map(item => (
-          <div key={item.label} className="flex items-start gap-3">
-            <span className="mt-0.5 text-accent flex-shrink-0">{item.icon}</span>
-            <div>
-              <p className="font-mono text-[10px] text-text-tertiary tracking-wider uppercase">
-                {item.label}
-              </p>
-              <p className="font-body text-sm text-text-primary mt-0.5">
-                {item.value}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Divider */}
-    <div className="w-full h-px bg-border" />
-
-    {/* Personality */}
-    <div>
-      <p className="section-label mb-3">Interests</p>
-      <div className="space-y-2">
-        {PERSONALITY.map(item => (
-          <div key={item.text} className="flex items-center gap-2">
-            <span className="text-sm">{item.emoji}</span>
-            {item.href ? (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-body text-xs text-text-secondary hover:text-accent
-                           transition-colors flex items-center gap-1"
-              >
-                {item.text}
-                <ExternalLink size={10} strokeWidth={1.5} />
-              </a>
-            ) : (
-              <p className="font-body text-xs text-text-secondary">{item.text}</p>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
   </motion.div>
 );
 
 /** Card 4 — Skills (col-span-8) */
 const SkillsCard = () => (
-  <motion.div {...cardAnim(0.3)} className="card p-7 col-span-12 md:col-span-6 lg:col-span-8">
+  <motion.div {...cardAnim(0.3)} className="card p-7 col-span-12">
     <p className="section-label mb-5">Tech stack</p>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
       {SKILLS.map(group => (
@@ -264,7 +136,6 @@ const AboutSection = () => (
       transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
       className="mb-10"
     >
-      <p className="section-label mb-2">02 / about</p>
       <h2 className="font-display font-bold text-3xl md:text-4xl text-text-primary">
         About Me
       </h2>
@@ -274,10 +145,8 @@ const AboutSection = () => (
     <div className="grid grid-cols-12 gap-4">
       {/* Row 1 */}
       <BioCard />
-      <StatsCard />
 
       {/* Row 2 */}
-      <CurrentlyCard />
       <SkillsCard />
     </div>
   </div>

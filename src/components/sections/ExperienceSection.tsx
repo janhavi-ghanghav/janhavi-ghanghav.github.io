@@ -63,20 +63,11 @@ const TIMELINE: TimelineItem[] = [
   },
    {
     type:        'education',
-    title:       'Higher Secondary Certificate (HSC)',
+    title:       'School: HSC 90.00% and SSC 98.40%',
     institution: 'Mahaveer Jain High School',
     location:    'Lasalgaon',
-    period:      '2022-2023',
-    highlight:   '90.00%',
-  },
-  {
-    type:        'education',
-    title:       'Secondary School Certificate (SSC)',
-    institution: 'Jijamata Kanya Vidyalaya',
-    location:    'Lasalgaon',
-    period:      '2020 – 2021',
-    highlight:   '98.40%',
-  },
+    period:      '2021 – 2023',
+  }
 ];
 
 // ─── Icon per type ─────────────────────────────────────────────
@@ -207,7 +198,7 @@ const TimelineEntry = ({
         {/* Bullet Points */}
         {item.points && item.points.length > 0 && (
           <ul className="space-y-1.5 mt-3 text-xs text-text-secondary">
-            {item.points.map((point, pIdx) => (
+            {item.points.slice(0, 2).map((point, pIdx) => (
               <li key={pIdx} className="flex items-start gap-2">
                 <span className="text-accent mt-1.5 h-1 w-1 rounded-full bg-accent flex-shrink-0" />
                 <span className="leading-relaxed">{point}</span>
@@ -217,111 +208,10 @@ const TimelineEntry = ({
         )}
 
         {/* Tags */}
-        {item.tags && item.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-4">
-            {item.tags.map(tag => (
-              <span key={tag} className="skill-tag">{tag}</span>
-            ))}
-          </div>
-        )}
       </div>
     </motion.div>
   );
 };
-
-// ─── Snapshot highlights (right column) ──────────────────────
-
-const SNAPSHOT = [
-  {
-    type:  'leadership' as TimelineItemType,
-    title: 'GDGC Management Lead',
-    sub:   'DYPCOE · DevSummit · 2025–Present',
-  },
-  {
-    type:  'work'       as TimelineItemType,
-    title: 'Frontend Developer Intern',
-    sub:   'PriyaQubit Pvt. Ltd. · React.js SPA',
-  },
-  {
-    type:  'education'  as TimelineItemType,
-    title: 'B.Tech IT + Data Science',
-    sub:   'DYPCOE · 9.3 CGPA · 2023–2027',
-  },
-];
-
-const SnapshotCard = () => (
-  <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1], delay: 0.35 }}
-    className="card p-6 flex flex-col gap-6"
-  >
-    {/* Header */}
-    <div>
-      <p className="section-label mb-1">Career Snapshot</p>
-      <p className="font-body text-xs text-text-tertiary">
-        Key highlights at a glance
-      </p>
-    </div>
-
-    {/* Highlights */}
-    <div className="flex flex-col gap-3">
-      {SNAPSHOT.map(item => {
-        const cfg = TYPE_CONFIG[item.type];
-        return (
-          <div key={item.title} className="flex items-start gap-3">
-            <div
-              className={`
-                w-2 h-2 rounded-full mt-1.5 flex-shrink-0
-                ${cfg.dotClass.split(' ')[0]}
-              `}
-            />
-            <div>
-              <p className="font-body text-sm font-medium text-text-primary leading-snug">
-                {item.title}
-              </p>
-              <p className="font-mono text-[10px] text-text-tertiary mt-0.5">
-                {item.sub}
-              </p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-
-    {/* Divider */}
-    <div className="w-full h-px bg-border" />
-
-    {/* Stack preference */}
-    <div className="flex flex-col gap-2">
-      <p className="font-mono text-[10px] uppercase text-text-tertiary tracking-wider">
-        Core Technologies
-      </p>
-      <div className="flex flex-wrap gap-1.5">
-        {['React.js', 'JavaScript', 'HTML5/CSS3', 'Git', 'Data Structures'].map(s => (
-          <span key={s} className="skill-tag">{s}</span>
-        ))}
-      </div>
-    </div>
-
-    {/* Divider */}
-    <div className="w-full h-px bg-border" />
-
-    {/* CTA */}
-    <button
-      onClick={() => {
-        const el = document.getElementById('contact');
-        if (el) window.scrollTo({
-          top: el.getBoundingClientRect().top + window.scrollY - 64,
-          behavior: 'smooth',
-        });
-      }}
-      className="btn-primary justify-center w-full"
-    >
-      Get in touch
-    </button>
-  </motion.div>
-);
 
 // ─── Main export ──────────────────────────────────────────────
 
@@ -335,34 +225,15 @@ const ExperienceSection = () => (
       transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
       className="mb-10"
     >
-      <p className="section-label mb-2">04 / experience</p>
       <h2 className="font-display font-bold text-3xl md:text-4xl text-text-primary">
         Experience & Education
       </h2>
     </motion.div>
 
-    {/* Legend */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: 0.1 }}
-      className="flex items-center gap-5 mb-8 flex-wrap"
-    >
-      {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
-        <div key={key} className="flex items-center gap-1.5">
-          <div className={`w-2 h-2 rounded-full ${cfg.dotClass.split(' ')[0]}`} />
-          <span className="font-mono text-[10px] text-text-tertiary tracking-wide uppercase">
-            {cfg.label}
-          </span>
-        </div>
-      ))}
-    </motion.div>
-
     {/* Two-column layout */}
     <div className="grid grid-cols-12 gap-6 items-start">
       {/* Left — timeline (7/12) */}
-      <div className="col-span-12 lg:col-span-7">
+      <div className="col-span-12 max-w-3xl">
         {TIMELINE.map((item, i) => (
           <TimelineEntry
             key={`${item.type}-${item.title}`}
@@ -371,11 +242,6 @@ const ExperienceSection = () => (
             isLast={i === TIMELINE.length - 1}
           />
         ))}
-      </div>
-
-      {/* Right — sticky snapshot card (5/12) */}
-      <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-24">
-        <SnapshotCard />
       </div>
     </div>
   </div>

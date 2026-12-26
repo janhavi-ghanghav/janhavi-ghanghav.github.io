@@ -87,18 +87,6 @@ const HeroSection = () => {
       {/* ── Main content ────────────────────────────────────────── */}
       <div className="relative z-10 max-w-3xl w-full flex flex-col items-center gap-5 text-center">
 
-        {/* 01 — Role label */}
-        <motion.div
-          variants={fadeUp(0.1)}
-          initial="hidden"
-          animate="visible"
-        >
-          <span className="section-label">
-            {/* Computer Engineer  */}
-            Seeking SDE-1 roles and internships · 2027 graduate
-          </span>
-        </motion.div>
-
         {/* 02 — Name (signature stagger animation) */}
         <motion.h1
           variants={nameContainer}
@@ -131,7 +119,7 @@ const HeroSection = () => {
           animate="visible"
           className="font-mono text-xs text-accent tracking-[0.1em] uppercase"
         >
-          Backend Developer · Node.js and Distributed Systems
+          Backend developer, graduating 2027
         </motion.p>
 
         {/* 04 — Bio */}
@@ -141,7 +129,7 @@ const HeroSection = () => {
           animate="visible"
           className="text-base md:text-lg text-text-secondary max-w-lg leading-relaxed"
         >
-         I build backend systems that stay fast and reliable, using job queues, microservices and real-time updates.
+         I build web apps and the services behind them. Looking for SDE-1 roles and internships.
         </motion.p>
 
         {/* 05 — CTAs */}
@@ -161,12 +149,7 @@ const HeroSection = () => {
             <FileText size={15} strokeWidth={1.5} />
             Resume
           </Link>
-          <a href="https://github.com/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">GitHub</a>
-          <a href="https://linkedin.com/in/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">LinkedIn</a>
         </motion.div>
-        <motion.p variants={fadeUp(1.05)} initial="hidden" animate="visible" className="text-sm text-text-tertiary pt-2">
-          Node.js · TypeScript · PostgreSQL · Redis · RabbitMQ · Docker
-        </motion.p>
 
       </div>
 
@@ -175,14 +158,14 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.7, duration: 0.6 }}
-        onClick={() => scrollTo('about')}
+        onClick={() => scrollTo('projects')}
         className="
           absolute bottom-8 left-1/2 -translate-x-1/2
           flex flex-col items-center gap-1.5
           text-text-tertiary hover:text-accent
           transition-colors duration-200
         "
-        aria-label="Scroll to About section"
+        aria-label="Scroll to Projects section"
       >
         <span className="font-mono text-[10px] tracking-[0.18em] uppercase">
           scroll

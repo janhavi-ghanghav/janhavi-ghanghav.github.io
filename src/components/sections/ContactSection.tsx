@@ -147,7 +147,6 @@ const ContactSection = () => {
     <div>
       {/* Section header */}
       <motion.div {...fadeUp(0)} className="mb-10">
-        <p className="section-label mb-2">06 / contact</p>
         <h2 className="font-display font-bold text-3xl md:text-4xl text-text-primary">
           Let's Talk
         </h2>

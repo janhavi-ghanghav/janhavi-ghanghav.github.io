@@ -26,7 +26,7 @@ const PROJECTS: Project[] = [
     featured: true,
     title:    'IdeaVault',
     description:
-      'Distributed AI productivity OS — captures ideas across life domains, enriches them asynchronously via BullMQ cutting POST latency from ~2.2 s to 80 ms, surfaces semantic connections with pgvector, and applies SM-2 spaced repetition to learning goals. Instrumented with OpenTelemetry distributed tracing across Node.js and Python services.',
+      'Saves your ideas instantly, then adds AI summaries and tags in the background.',
     image:    '/ideaVault.png',
     duration: 'Feb 2026 – May 2026',
     tags:     ['Next.js', 'Fastify', 'FastAPI', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'pgvector', 'Docker', 'OpenTelemetry'],
@@ -45,7 +45,7 @@ const PROJECTS: Project[] = [
   },
   {
     title:        'OrderSync',
-    description:  'Food delivery platform built with microservices. Six independent Node.js services talk to each other over REST and RabbitMQ, with Socket.io for real-time updates. Customers order food, restaurants manage orders, riders deliver them.',
+    description:  'Food delivery platform with six services, online payments and live rider tracking.',
     image:        'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&q=80',
     duration:     'Jan 2025 – Apr 2025',
     tags:         ['React.js', 'Node.js', 'TypeScript', 'MongoDB', 'RabbitMQ', 'Socket.IO', 'Express', 'Docker'],
@@ -62,7 +62,7 @@ const PROJECTS: Project[] = [
   },
   {
     title:        'Tripio',
-    description:  'High-availability vacation property marketplace with direct multipart S3 media streaming and session cluster authentication.',
+    description:  'Travel listing site where users add properties, upload photos and write reviews.',
     image:        'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80',
     duration:     'Oct 2024 – Dec 2024',
     tags:         ['Node.js', 'Express', 'MongoDB', 'EJS', 'AWS S3', 'Passport.js'],
@@ -77,7 +77,7 @@ const PROJECTS: Project[] = [
   },
  {
     title:        'Employee Leave Management System',
-    description:  'Enterprise leave approval system featuring role-based access control (RBAC) and indexed analytics aggregations.',
+    description:  'Employees apply for leave and admins approve it, each with their own access.',
     image:        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80',
     duration:     'Jan 2026',
     tags:         ['Node.js', 'Express.js', 'MongoDB', 'EJS', 'Bootstrap 5', 'bcryptjs'],
@@ -170,7 +170,7 @@ const FeaturedCard = ({
 }) => (
   <motion.div
     {...cardAnim(0)}
-    className="card col-span-12 lg:col-span-8 overflow-hidden cursor-pointer group"
+    className="card col-span-12 md:col-span-6 overflow-hidden cursor-pointer group"
     onClick={onClick}
   >
     {/* Image */}
@@ -185,13 +185,6 @@ const FeaturedCard = ({
             'https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?auto=format&fit=crop&q=80';
         }}
       />
-      {/* Featured badge */}
-      <div className="absolute top-4 left-4">
-        <span className="font-mono text-[10px] tracking-widest uppercase
-                         bg-accent text-white px-2.5 py-1 rounded-sm">
-          Featured
-        </span>
-      </div>
       {/* Hover overlay hint */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent
                       opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -240,7 +233,7 @@ const SmallCard = ({
 }) => (
   <motion.div
     {...cardAnim(delay)}
-    className="card col-span-12 sm:col-span-6 lg:col-span-4 cursor-pointer group
+    className="card col-span-12 md:col-span-6 cursor-pointer group
                flex flex-col overflow-hidden lg:h-full"
     onClick={onClick}
   >
@@ -409,7 +402,6 @@ const ProjectsSection = () => {
         transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
         className="mb-10"
       >
-        <p className="section-label mb-2">03 / projects</p>
         <h2 className="font-display font-bold text-3xl md:text-4xl text-text-primary">
           Things I've Built
         </h2>
@@ -423,11 +415,12 @@ const ProjectsSection = () => {
           setSelected(featured);
         }} />
         {rest[0] && (
-          <SmallCard project={rest[0]} delay={0.1} onClick={() => {
+          <FeaturedCard project={rest[0]} onClick={() => {
             trackProjectClick(rest[0].title);
             setSelected(rest[0]);
           }} />
         )}
+
 
         {/* Row 2: remaining small cards */}
         {rest.slice(1).map((project, i) => (

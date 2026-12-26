@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, Github, Linkedin } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'About',         href: '#about' },
-  { label: 'Projects',      href: '#projects' },
+    { label: 'Projects',      href: '#projects' },
   { label: 'Experience',    href: '#experience' },
+  { label: 'About',         href: '#about' },
   { label: 'Contact',       href: '#contact' },
 ] as const;
 
@@ -131,6 +131,10 @@ const Navbar = () => {
 
           {/* Right controls */}
           <div className="flex items-center gap-2">
+            {[['GitHub', 'https://github.com/janhavi-ghanghav', Github], ['LinkedIn', 'https://linkedin.com/in/janhavi-ghanghav', Linkedin]].map(([label, href, Icon]: any) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                className="p-2 text-text-secondary hover:text-accent"><Icon size={18} /></a>
+            ))}
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}

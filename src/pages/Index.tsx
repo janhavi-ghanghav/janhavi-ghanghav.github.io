@@ -65,41 +65,23 @@ const Index = () => {
       <HeroSection />
     </section>
 
-    {/* ── 02. About ────────────────────────────────────────
-        Bento grid: Bio · Stats · Currently · Skills
-    ──────────────────────────────────────────────────────── */}
-    <section id="about" className="py-20 md:py-24">
-      <div className="content-container">
-        <AboutSection />
-      </div>
-    </section>
-
-    {/* ── 03. Projects ─────────────────────────────────────
-        Bento grid: 1 featured + 4 small cards
-    ──────────────────────────────────────────────────────── */}
-    <section id="projects" className="py-20 md:py-24 bg-surface">
+    <section id="projects" className="py-20 md:py-24">
       <div className="content-container">
         <ProjectsSection />
       </div>
     </section>
 
-    {/* ── 04. Experience ───────────────────────────────────
-        Timeline: Education + Tata Innovation Achievement
-    ──────────────────────────────────────────────────────── */}
-    <section id="experience" className="py-20 md:py-24">
+    <section id="experience" className="py-20 md:py-24 bg-surface">
       <div className="content-container">
         <ExperienceSection />
       </div>
     </section>
 
-    {/* ── 05. Certifications ───────────────────────────────
-        Top 6 visible + "show more" toggle
-    ──────────────────────────────────────────────────────── */}
-    {/* <section id="certifications" className="py-20 md:py-24 bg-surface">
+    <section id="about" className="py-20 md:py-24">
       <div className="content-container">
-        <CertificationsSection />
+        <AboutSection />
       </div>
-    </section> */}
+    </section>
 
     {/* ── 06. Contact ──────────────────────────────────────
         Glass card, EmailJS form, social links
