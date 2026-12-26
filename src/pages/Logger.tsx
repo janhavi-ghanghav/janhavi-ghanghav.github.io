@@ -14,9 +14,6 @@ import {
 } from '@/lib/analytics';
 
 // ─── Password ─────────────────────────────────────────────────
-// Change this to whatever you want. Not stored in code if you
-// prefer — move to VITE_LOGGER_PASSWORD env var.
-const LOGGER_PASSWORD = import.meta.env.VITE_LOGGER_PASSWORD as string ?? 'janhavi';
 
 // ─── Types ────────────────────────────────────────────────────
 
@@ -34,8 +31,7 @@ interface AnalyticsData {
 
 // ─── Fetch all analytics in one pipeline call ─────────────────
 
-const fetchAnalytics = async (): Promise<AnalyticsData> => {
-  const commands: unknown[][] = [
+const fetchAnalytics = async (password: string): Promise<AnalyticsData> => {  const commands: unknown[][] = [
     ['GET', 'analytics:total_views'],                                      // 0
     ['GET', 'analytics:resume_views'],                                     // 1
     ['GET', 'analytics:contact_submits'],                                  // 2
@@ -46,9 +42,8 @@ const fetchAnalytics = async (): Promise<AnalyticsData> => {
     ...SECTION_KEYS.map(s => ['GET', `analytics:section:${s}`]),          // 25–30
   ];
 
-  const res = await pipelineRead(commands);
+  const res = await pipelineRead(commands, password);
   const val = (i: number): number => Number(res[i]?.result ?? 0);
-
   const rawEvents = (res[3]?.result as string[] ?? []);
   const events = rawEvents
     .map(e => { try { return JSON.parse(e); } catch { return null; } })
@@ -188,17 +183,18 @@ const Logger = () => {
   }, [navigate]);
 
   // ── Password submit ───────────────────────────────────────────
-  const handlePassword = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password === LOGGER_PASSWORD) {
-      setOwnerSession(); // tag this session as owner in analytics
-      setAuthed(true);
-      setPwError(false);
-    } else {
-      setPwError(true);
-      setPassword('');
-    }
-  };
+const handlePassword = async (e: React.FormEvent) => {
+  e.preventDefault();
+  try {
+    await pipelineRead([['GET', 'analytics:total_views']], password);
+    setOwnerSession();
+    setAuthed(true);
+    setPwError(false);
+  } catch {
+    setPwError(true);
+    setPassword('');
+  }
+};
 
   // ── Fetch ─────────────────────────────────────────────────────
   const load = async (isRefresh = false) => {
@@ -206,7 +202,7 @@ const Logger = () => {
     else           setLoading(true);
     setError(false);
     try {
-      const result = await fetchAnalytics();
+const result = await fetchAnalytics(password);
       setData(result);
       setLastUpdated(new Date());
     } catch {

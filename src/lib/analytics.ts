@@ -16,8 +16,6 @@
  *   analytics:events               → list of JSON strings (max 50)
  */
 
-const URL_   = import.meta.env.VITE_UPSTASH_REDIS_REST_URL   as string | undefined;
-const TOKEN_ = import.meta.env.VITE_UPSTASH_REDIS_REST_TOKEN as string | undefined;
 
 /** Returns true if this session belongs to the portfolio owner.
  *  Set automatically when owner logs into the Logger dashboard.
@@ -38,42 +36,27 @@ export const setOwnerSession = (): void => {
 // ─── Core pipeline call ───────────────────────────────────────
 
 /** Send a batch of Redis commands in one HTTP request. */
+const send = (commands: unknown[][], password = '') =>
+  fetch('/api/analytics', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-password': password },
+    body: JSON.stringify(commands),
+    keepalive: true,
+  });
+
 const pipeline = async (commands: unknown[][]): Promise<void> => {
-  if (!URL_ || !TOKEN_) return;
-  try {
-    await fetch(`${URL_}/pipeline`, {
-      method:  'POST',
-      headers: {
-        Authorization:  `Bearer ${TOKEN_}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(commands),
-      keepalive: true, // survives page unload
-    });
-  } catch {
-    // Fail silently — analytics must never break the app
-  }
+  try { await send(commands); } catch { /* never break the app */ }
 };
 
-/** Read pipeline — returns parsed result array or empty array on failure. */
 export const pipelineRead = async (
   commands: unknown[][],
+  password: string,
 ): Promise<Array<{ result: unknown; error: string | null }>> => {
-  if (!URL_ || !TOKEN_) return [];
-  try {
-    const res = await fetch(`${URL_}/pipeline`, {
-      method:  'POST',
-      headers: {
-        Authorization:  `Bearer ${TOKEN_}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(commands),
-    });
-    return res.json();
-  } catch {
-    return [];
-  }
+  const res = await send(commands, password);
+  if (!res.ok) throw new Error('Request failed');
+  return res.json();
 };
+
 
 // ─── Helpers ──────────────────────────────────────────────────
 
