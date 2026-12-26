@@ -1,8 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Index from './pages/Index';
 import Resume from './pages/Resume';
-import Logger from './pages/Logger';
+const Logger = lazy(() => import('./pages/Logger'));
 import { ThemeProvider } from './components/ThemeProvider';
 
 /**
@@ -24,7 +25,7 @@ const App = () => (
         </Route>
 
         <Route path="resume" element={<Resume />} />
-        <Route path="logger" element={<Logger />} />
+        <Route path="logger" element={<Suspense fallback={null}><Logger /></Suspense>} />
       </Routes>
     </BrowserRouter>
   </ThemeProvider>

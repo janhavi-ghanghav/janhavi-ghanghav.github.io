@@ -87,7 +87,7 @@ const HeroSection = () => {
       {/* ── Main content ────────────────────────────────────────── */}
       <div className="relative z-10 max-w-3xl w-full flex flex-col items-center gap-5 text-center">
 
-        <img src="/pfp1.png" alt="Janhavi Ghanghav" className="w-28 h-28 rounded-full object-cover object-top border-4 border-accent/40" />
+        <img src="/pfp1.png" alt="Janhavi Ghanghav" className="w-16 h-16 rounded-full object-cover object-top border-2 border-accent/40" />
 
         {/* 02 — Name (signature stagger animation) */}
         <motion.h1
