@@ -65,7 +65,7 @@ const Footer = () => (
             Janhavi<span className="text-accent">.</span>
           </button>
           <p className="font-mono text-[10px] text-text-tertiary tracking-wide">
-            Backend & Full-stack Engineer
+            Backend Developer
           </p>
         </div>
 

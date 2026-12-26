@@ -20,20 +20,6 @@ interface TimelineItem {
 
 const TIMELINE: TimelineItem[] = [
   {
-    type:        'leadership',
-    title:       'Management Lead',
-    institution: 'Google Developer Groups on Campus (GDGC) DYPCOE',
-    location:    'Pune, India',
-    period:      '2025 – Present',
-    highlight:   'DevSummit Lead',
-    points: [
-      'Organized and executed 5+ major hackathons and technical summits, directly coordinating logistics and technical tracks for 300+ students.',
-      'Spearheaded DevSummit — a national-scale flagship technical summit featuring 20+ keynote speakers from top tech firms across India; directed end-to-end operations, speaker logistics, and real-time contingency execution.',
-      'Facilitated industry speaker sessions and hands-on workshops covering modern web technologies and cloud infrastructure.',
-    ],
-    tags:        ['Leadership', 'Event Operations', 'Technical Mentorship', 'Community Building'],
-  },
-  {
     type:        'work',
     title:       'Frontend Developer Intern',
     institution: 'PriyaQubit Pvt. Ltd.',
@@ -48,8 +34,22 @@ const TIMELINE: TimelineItem[] = [
     tags:        ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Git', 'UI/UX'],
   },
   {
+    type:        'leadership',
+    title:       'Management Lead',
+    institution: 'Google Developer Groups on Campus (GDGC) DYPCOE',
+    location:    'Pune, India',
+    period:      '2025 – Present',
+    highlight:   'DevSummit Lead',
+    points: [
+      'Organized and executed 5+ major hackathons and technical summits, directly coordinating logistics and technical tracks for 300+ students.',
+      'Spearheaded DevSummit — a national-scale flagship technical summit featuring 20+ keynote speakers from top tech firms across India; directed end-to-end operations, speaker logistics, and real-time contingency execution.',
+      'Facilitated industry speaker sessions and hands-on workshops covering modern web technologies and cloud infrastructure.',
+    ],
+    tags:        ['Leadership', 'Event Operations', 'Technical Mentorship', 'Community Building'],
+  },
+  {
     type:        'education',
-    title:       'B.Tech in Information Technology + Data Science Honours',
+    title:       'B.E. in Information Technology + Data Science Honours',
     institution: 'D.Y. Patil College of Engineering (DYPCOE)',
     location:    'Pune, India',
     period:      '2023 – 2027',
@@ -233,7 +233,7 @@ const ExperienceSection = () => (
     {/* Two-column layout */}
     <div className="grid grid-cols-12 gap-6 items-start">
       {/* Left — timeline (7/12) */}
-      <div className="col-span-12 max-w-3xl">
+      <div className="col-span-12">
         {TIMELINE.map((item, i) => (
           <TimelineEntry
             key={`${item.type}-${item.title}`}

@@ -410,7 +410,7 @@ const ProjectsSection = () => {
         className="mb-10"
       >
         <h2 className="font-display font-bold text-3xl md:text-4xl text-text-primary">
-          Things I've Built
+          Projects
         </h2>
       </motion.div>
 

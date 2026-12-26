@@ -84,15 +84,7 @@ const BioCard = () => (
     {/* Bio text */}
     <div className="space-y-3 text-sm text-text-secondary leading-relaxed">
       <p>
-         I specialise in distributed backend systems and full-stack development.
-        My flagship project{' '}
-        <span className="text-text-primary font-medium">IdeaVault</span>
-        {' '}is a distributed AI productivity system built with Node.js, Fastify,
-        FastAPI, PostgreSQL, Redis, BullMQ, and Docker — moving AI enrichment off
-        the request path using async job queues cut POST latency from{' '}
-        <span className="font-mono text-accent">~2.2 s → 80 ms</span>.
-        
-        Currently deepening system design knowledge while applying to SDE-1 roles.
+         I’m a final-year IT student who enjoys backend work: moving slow tasks into queues, handling failures and keeping responses fast. I’ve interned as a frontend developer and I lead management at GDGC on campus.
       </p>
     </div>
   </motion.div>
