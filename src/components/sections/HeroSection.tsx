@@ -87,6 +87,8 @@ const HeroSection = () => {
       {/* ── Main content ────────────────────────────────────────── */}
       <div className="relative z-10 max-w-3xl w-full flex flex-col items-center gap-5 text-center">
 
+        <img src="/pfp1.png" alt="Janhavi Ghanghav" className="w-28 h-28 rounded-full object-cover object-top border-4 border-accent/40" />
+
         {/* 02 — Name (signature stagger animation) */}
         <motion.h1
           variants={nameContainer}
@@ -149,6 +151,19 @@ const HeroSection = () => {
             <FileText size={15} strokeWidth={1.5} />
             Resume
           </Link>
+        </motion.div>
+
+        <motion.div variants={fadeUp(1.05)} initial="hidden" animate="visible"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl pt-4 text-left">
+          {[
+            ['IdeaVault', 'AI summaries and tags for your ideas', 'https://github.com/janhavi-ghanghav/IdeaVault'],
+            ['OrderSync', 'Food delivery with live tracking', 'https://ordersync-green.vercel.app'],
+          ].map(([name, line, href]) => (
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="card p-4 block">
+              <p className="font-display font-semibold text-sm text-text-primary">{name} ↗</p>
+              <p className="text-xs text-text-secondary mt-1">{line}</p>
+            </a>
+          ))}
         </motion.div>
 
       </div>

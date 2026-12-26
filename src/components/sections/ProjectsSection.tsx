@@ -172,6 +172,9 @@ const FeaturedCard = ({
     {...cardAnim(0)}
     className="card col-span-12 md:col-span-6 overflow-hidden cursor-pointer group"
     onClick={onClick}
+    role="button"
+    tabIndex={0}
+    onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) onClick(); }}
   >
     {/* Image */}
     <div className="relative h-52 overflow-hidden bg-surface-elevated">
@@ -236,6 +239,9 @@ const SmallCard = ({
     className="card col-span-12 md:col-span-6 cursor-pointer group
                flex flex-col overflow-hidden lg:h-full"
     onClick={onClick}
+    role="button"
+    tabIndex={0}
+    onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) onClick(); }}
   >
     {/* Top accent bar */}
     <div className="h-1 w-full bg-gradient-to-r from-accent/60 to-accent/20
