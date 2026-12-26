@@ -165,7 +165,7 @@ const Resume = () => {
                 Next.js · Fastify · FastAPI · PostgreSQL · Redis · BullMQ · Socket.io · pgvector · Docker · OpenTelemetry
               </p>
               <ul className="list-disc ml-4 space-y-0.5 text-[10.5px] text-gray-700 leading-normal">
-                <li>Monorepo architecture with asynchronous BullMQ processing, cutting idea-creation latency from 3–4s to ~80ms.</li>
+                <li>Monorepo architecture with asynchronous BullMQ processing, cutting idea-creation latency from ~2.2s to ~80ms.</li>
                 <li>Fault-tolerant background job execution with exponential backoff retries (2s/10s/30s), idempotent workers, and DLQs.</li>
                 <li>Integrated Redis cache-aside caching with TTL invalidation, minimizing PostgreSQL read contention.</li>
               </ul>

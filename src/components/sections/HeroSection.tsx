@@ -36,9 +36,9 @@ const fadeUp = (delay = 0) => ({
 // ─── Data ─────────────────────────────────────────────────────
 
 const STATS = [
-  { value: '9.3 / 10', label: 'Academic Standing', sub: 'B.Tech IT · Data Science Honours' },
-  { value: '6+ Services', label: 'Distributed Architecture', sub: 'Event-driven with RabbitMQ & BullMQ' },
-  { value: '~80ms ', label: 'Performance Optimization', sub: 'Slashing blocking tasks to background jobs' },
+  { value: '9.3 / 10', label: 'CGPA', sub: 'B.E. Information Technology' },
+  { value: '6', label: 'Microservices', sub: 'Built for OrderSync' },
+  { value: '~80 ms', label: 'Response time', sub: 'IdeaVault, down from ~2.2 s' },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────
@@ -101,7 +101,7 @@ const HeroSection = () => {
         >
           <span className="section-label">
             {/* Computer Engineer  */}
-            Available for full-time software engineering roles
+            Seeking SDE-1 roles and internships · 2027 graduate
           </span>
         </motion.div>
 
@@ -137,7 +137,7 @@ const HeroSection = () => {
           animate="visible"
           className="font-mono text-xs text-accent tracking-[0.1em] uppercase"
         >
-          Backend Engineer · Full-Stack Developer
+          Backend Developer · Node.js and Distributed Systems
         </motion.p>
 
         {/* 04 — Bio */}
@@ -147,7 +147,7 @@ const HeroSection = () => {
           animate="visible"
           className="text-base md:text-lg text-text-secondary max-w-lg leading-relaxed"
         >
-         I build distributed systems — async queues, semantic search, real-time pipelines.
+         I build backend systems that stay fast and reliable, using job queues, microservices and real-time updates.
         </motion.p>
 
         {/* 05 — CTAs */}
@@ -167,6 +167,8 @@ const HeroSection = () => {
             <FileText size={15} strokeWidth={1.5} />
             Resume
           </Link>
+          <a href="https://github.com/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">GitHub</a>
+          <a href="https://linkedin.com/in/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">LinkedIn</a>
         </motion.div>
 
         {/* 06 — Stats */}

@@ -17,10 +17,10 @@ const cardAnim = (delay = 0) => ({
 // ─── Data ─────────────────────────────────────────────────────
 
 const STATS = [
-  { value: '9.3', label: 'Academic Standing', sub: 'B.Tech IT · Data Science Honours' },
-  { value: '4+', label: 'Projects Built', sub: 'Microservices & distributed systems' },
-  { value: '300+', label: 'Community Impact', sub: 'Students managed via GDGC DYPCOE' },
-  { value: '~80ms', label: 'API Optimization', sub: 'Asynchronous task offloading' },
+  { value: '9.3', label: 'CGPA', sub: 'B.E. Information Technology' },
+  { value: '4+', label: 'Projects', sub: 'Backend and full-stack' },
+  { value: '300+', label: 'Students', sub: 'At GDGC events I led' },
+  { value: '~80ms', label: 'Response time', sub: 'IdeaVault, down from ~2.2 s' },
 
 ];
 
@@ -117,7 +117,7 @@ const BioCard = () => (
         {' '}is a distributed AI productivity system built with Node.js, Fastify,
         FastAPI, PostgreSQL, Redis, BullMQ, and Docker — moving AI enrichment off
         the request path using async job queues cut POST latency from{' '}
-        <span className="font-mono text-accent">3–4 s → 80 ms</span>.
+        <span className="font-mono text-accent">~2.2 s → 80 ms</span>.
         
         Currently deepening system design knowledge while applying to SDE-1 roles.
       </p>

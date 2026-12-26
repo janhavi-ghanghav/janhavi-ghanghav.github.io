@@ -168,7 +168,7 @@ const ContactSection = () => {
               Get in touch
             </h3>
             <p className="font-body text-sm text-text-secondary leading-relaxed">
-              Open to SDE-1 roles in backend and full-stack engineering.
+              Hiring for 2027? I’m looking for SDE-1 roles and internships.
               Drop a message or connect on any of the platforms below.
             </p>
           </div>
@@ -176,7 +176,7 @@ const ContactSection = () => {
           {/* Contact details */}
           <div className="flex flex-col gap-4">
             <a
-              href="mailto:piyushghanghav@gmail.com"
+              href="mailto:janhavighanghav2@gmail.com"
               className="flex items-center gap-3 group"
             >
               <div className="w-8 h-8 rounded-md bg-surface-elevated border border-border
@@ -190,7 +190,7 @@ const ContactSection = () => {
                 </p>
                 <p className="font-body text-sm text-text-primary group-hover:text-accent
                                transition-colors">
-                  janhavighanghav@gmail.com
+                  janhavighanghav2@gmail.com
                 </p>
               </div>
             </a>

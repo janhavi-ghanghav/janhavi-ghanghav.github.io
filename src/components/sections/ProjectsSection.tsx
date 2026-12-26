@@ -26,7 +26,7 @@ const PROJECTS: Project[] = [
     featured: true,
     title:    'IdeaVault',
     description:
-      'Distributed AI productivity OS — captures ideas across life domains, enriches them asynchronously via BullMQ cutting POST latency from 3–4 s to 80 ms, surfaces semantic connections with pgvector, and applies SM-2 spaced repetition to learning goals. Instrumented with OpenTelemetry distributed tracing across Node.js and Python services.',
+      'Distributed AI productivity OS — captures ideas across life domains, enriches them asynchronously via BullMQ cutting POST latency from ~2.2 s to 80 ms, surfaces semantic connections with pgvector, and applies SM-2 spaced repetition to learning goals. Instrumented with OpenTelemetry distributed tracing across Node.js and Python services.',
     image:    '/ideaVault.png',
     duration: 'Feb 2026 – May 2026',
     tags:     ['Next.js', 'Fastify', 'FastAPI', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'pgvector', 'Docker', 'OpenTelemetry'],
