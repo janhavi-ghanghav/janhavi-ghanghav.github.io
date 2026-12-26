@@ -64,21 +64,17 @@ const TIMELINE: TimelineItem[] = [
    {
     type:        'education',
     title:       'Higher Secondary Certificate (HSC)',
-    subtitle:    '',
     institution: 'Mahaveer Jain High School',
     location:    'Lasalgaon',
     period:      '2022-2023',
-    grade:       '90.00%',
     highlight:   '90.00%',
   },
   {
     type:        'education',
     title:       'Secondary School Certificate (SSC)',
-    subtitle:    '',
     institution: 'Jijamata Kanya Vidyalaya',
     location:    'Lasalgaon',
     period:      '2020 – 2021',
-    grade:       '98.40%',
     highlight:   '98.40%',
   },
 ];
