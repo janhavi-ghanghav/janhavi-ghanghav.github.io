@@ -73,21 +73,8 @@ const HeroSection = () => {
   return (
     <div className="relative flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] px-6 overflow-hidden">
 
-      {/* ── Subtle dot-grid texture (light: 2.5% / dark: 4% opacity) ── */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.025] dark:opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, var(--color-text-primary) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-        }}
-      />
-
       {/* ── Main content ────────────────────────────────────────── */}
       <div className="relative z-10 max-w-3xl w-full flex flex-col items-center gap-5 text-center">
-
-        <img src="/pfp1.png" alt="Janhavi Ghanghav" className="w-16 h-16 rounded-full object-cover object-top border-2 border-accent/40" />
 
         {/* 02 — Name (signature stagger animation) */}
         <motion.h1
@@ -119,7 +106,7 @@ const HeroSection = () => {
           variants={fadeUp(0.6)}
           initial="hidden"
           animate="visible"
-          className="font-mono text-xs text-accent tracking-[0.1em] uppercase"
+          className="text-lg md:text-xl font-medium text-accent"
         >
           Backend developer, graduating 2027
         </motion.p>
@@ -156,7 +143,7 @@ const HeroSection = () => {
         <motion.div variants={fadeUp(1.05)} initial="hidden" animate="visible"
           className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl pt-4 text-left">
           {[
-            ['IdeaVault', 'AI summaries and tags for your ideas', 'https://github.com/janhavi-ghanghav/IdeaVault'],
+            ['IdeaVault', 'AI summaries and tags for your ideas', 'https://ideavault-gilt.vercel.app/'],
             ['OrderSync', 'Food delivery with live tracking', 'https://ordersync-green.vercel.app'],
           ].map(([name, line, href]) => (
             <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="card p-4 block">

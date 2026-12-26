@@ -31,6 +31,7 @@ const PROJECTS: Project[] = [
     duration: 'Feb 2026 – May 2026',
     tags:     ['Next.js', 'Fastify', 'FastAPI', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.io', 'pgvector', 'Docker', 'OpenTelemetry'],
     github:   'https://github.com/janhavi-ghanghav/IdeaVault',
+    demo:     'https://ideavault-gilt.vercel.app/',
     learnings: [
       'Async job queue design with BullMQ — retry with exponential backoff, Dead Letter Queue, idempotent consumers',
       'Cache-aside pattern with Redis — invalidation strategy and what not to cache',
