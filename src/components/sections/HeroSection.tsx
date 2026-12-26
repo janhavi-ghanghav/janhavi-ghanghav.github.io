@@ -35,12 +35,6 @@ const fadeUp = (delay = 0) => ({
 
 // ─── Data ─────────────────────────────────────────────────────
 
-const STATS = [
-  { value: '9.3 / 10', label: 'CGPA', sub: 'B.E. Information Technology' },
-  { value: '6', label: 'Microservices', sub: 'Built for OrderSync' },
-  { value: '~80 ms', label: 'Response time', sub: 'IdeaVault, down from ~2.2 s' },
-];
-
 // ─── Helpers ──────────────────────────────────────────────────
 
 const scrollTo = (id: string) => {
@@ -170,30 +164,9 @@ const HeroSection = () => {
           <a href="https://github.com/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">GitHub</a>
           <a href="https://linkedin.com/in/janhavi-ghanghav" target="_blank" rel="noopener noreferrer" className="btn-ghost">LinkedIn</a>
         </motion.div>
-
-        {/* 06 — Stats */}
-        <motion.div
-          variants={fadeUp(1.05)}
-          initial="hidden"
-          animate="visible"
-          className="flex items-center pt-3"
-        >
-          {STATS.map((stat, i) => (
-            <div key={stat.label} className="flex items-center ">
-              <div className="px-6 first:pl-0 last:pr-0 text-center">
-                <p className="font-display font-bold text-xl md:text-2xl text-text-primary">
-                  {stat.value}
-                </p>
-                <p className="font-body text-xs text-text-tertiary mt-0.5 tracking-wide">
-                  {stat.label}
-                </p>
-              </div>
-              {i < STATS.length - 1 && (
-                <div className="mx-3 w-px h-7 bg-border flex-shrink-0" />
-              )}
-            </div>
-          ))}
-        </motion.div>
+        <motion.p variants={fadeUp(1.05)} initial="hidden" animate="visible" className="text-sm text-text-tertiary pt-2">
+          Node.js · TypeScript · PostgreSQL · Redis · RabbitMQ · Docker
+        </motion.p>
 
       </div>
 
